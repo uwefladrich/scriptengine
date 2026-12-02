@@ -139,6 +139,7 @@ def main():
             "cli": {
                 "cwd": os.getcwd(),
                 "script_path": script_path,
+                "files": list(parsed_args.files),
             },
             "tasks": {
                 "timing": {
