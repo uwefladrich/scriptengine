@@ -95,6 +95,8 @@ def main():
                                             given at the command line (used
                                             as search path for includes, for
                                             example)
+      context['se']['cli']['script_files'] - list of script files given at
+                                            the command line
       context['se']['instance']           - a reference to the ScriptEngine
                                             instance that executes the task
       context['se']['tasks']['timing']    - task timing information
@@ -139,7 +141,7 @@ def main():
             "cli": {
                 "cwd": os.getcwd(),
                 "script_path": script_path,
-                "files": list(parsed_args.files),
+                "script_files": list(parsed_args.files),
             },
             "tasks": {
                 "timing": {
