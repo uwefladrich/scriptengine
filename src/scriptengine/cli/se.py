@@ -90,17 +90,18 @@ def main():
     The context is passed to the ScriptEngine instance and, later, to all
     tasks. Some context information is already set here in the se command
     line tool:
-      context['se']['cli']['cwd']         - the original working directory
-      context['se']['cli']['script_path'] - list of paths for all scripts
-                                            given at the command line (used
-                                            as search path for includes, for
-                                            example)
-      context['se']['cli']['script_files'] - list of script files given at
-                                            the command line
-      context['se']['instance']           - a reference to the ScriptEngine
-                                            instance that executes the task
-      context['se']['tasks']['timing']    - task timing information
-                                            (defaults to no timing)
+      context['se']['cli']['cwd']          - the original working directory
+      context['se']['cli']['script_path']  - list of paths for all scripts
+                                             given at the command line (used
+                                             as search path for includes, for
+                                             example)
+      context['se']['cli']['script_files'] - the script files given on the
+                                             command line (not including
+                                             files pulled in by base.include)
+      context['se']['instance']            - a reference to the ScriptEngine
+                                             instance that executes the task
+      context['se']['tasks']['timing']     - task timing information
+                                             (defaults to no timing)
     """
 
     # Parse command line arguments

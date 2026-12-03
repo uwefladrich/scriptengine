@@ -9,8 +9,14 @@ def test_se_cli_script_files_in_context(tmp_path, monkeypatch):
     s2 = tmp_path / "run.yml"
     out = tmp_path / "out.txt"
     s1.write_text("- base.context:\n    greeting: hello\n")
+
+    # Keep the Jinja braces literal: the expression is rendered by ScriptEngine.
+    script_list = '{{se.cli.script_files|join(",")}}'
+    command = f'echo "{{{{greeting}}}} {script_list}" > {out}'
     s2.write_text(
-        f"- base.command:\n    name: sh\n    args: ['-c', 'echo \"{{{{greeting}}}} {{{{se.cli.script_files|join(\",\")}}}}\" > {out}']\n"
+        "- base.command:\n"
+        "    name: sh\n"
+        f"    args: ['-c', '{command}']\n"
     )
 
     monkeypatch.setattr("sys.argv", ["se", str(s1), str(s2)])
