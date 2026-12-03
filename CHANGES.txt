@@ -1,7 +1,7 @@
 Next release
 ============
 
-- ...
+- Expose the CLI script list as `se.cli.script_files` (thanks @vlap)
 
 
 ScriptEngine 1.5.0 (#139)
