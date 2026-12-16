@@ -3,7 +3,12 @@
 
 
 class ScriptEngineStopException(Exception):
-    """Raise this exception when ScriptEngine should stop"""
+    """Raise this exception when ScriptEngine should stop.
+    status is the exit status of the ScriptEngine process (default 0)."""
+
+    def __init__(self, status=0):
+        super().__init__(status)
+        self.status = status
 
 
 class ScriptEngineError(Exception):

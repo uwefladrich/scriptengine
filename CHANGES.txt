@@ -2,6 +2,8 @@ Next release
 ============
 
 - Expose the CLI script list as `se.cli.script_files` (thanks @vlap)
+- Add optional `status` argument to `base.exit`, the exit status of the ScriptEngine process (default 0)
+- ScriptEngine exits with status 1 when it stops because of a task or job error (it exited with 0 unless the log level was DEBUG)
 
 
 ScriptEngine 1.5.0 (#139)

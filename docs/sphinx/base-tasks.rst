@@ -317,12 +317,21 @@ continues. The default value for ``ignore_error`` is false.
 
 ``base.exit``
 ^^^^^^^^^^^^^
-Requests ScriptEngine to stop, optionally displaying a customised message::
+Requests ScriptEngine to stop, optionally displaying a customised message and
+setting the exit status of the ScriptEngine process::
 
     - base.exit:
         msg: <MESSAGE>  # optional
+        status: <INTEGER>  # optional, default 0
 
-If the ``msg`` argument is not given, a default message is printed.
+If the ``msg`` argument is not given, a default message is printed. A non-zero
+``status`` makes ScriptEngine exit with that status (the message is then logged
+at the ERROR level), so that a calling shell or batch system sees the failure::
+
+    - when: "not ('input.nc' | exists)"
+      base.exit:
+        msg: "input.nc is missing"
+        status: 1
 
 
 Shell environment

@@ -26,6 +26,7 @@ class SimpleScriptEngine:
         )
 
     def _guarded_run(self, runner, context):
+        status = 0
         try:
             return runner.run(context)
         except AttributeError as e:
@@ -34,9 +35,10 @@ class SimpleScriptEngine:
                 f"Cannot run type {type(runner).__name__}"
             )
             error = e
-        except ScriptEngineStopException:
+        except ScriptEngineStopException as e:
             self.log_info("STOPPING SimpleScriptEngine instance upon request")
             error = None
+            status = e.status
         except ScriptEngineTaskError as e:
             if isinstance(runner, Task):
                 self.log_error(
@@ -62,7 +64,8 @@ class SimpleScriptEngine:
                 raise error
             else:
                 self.log_error("For more debugging info, re-run with loglevel DEBUG")
-        sys.exit()
+            status = 1
+        sys.exit(status)
 
     def run(self, script, context):
         local_context = Context(context)
